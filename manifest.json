@@ -1,6 +1,6 @@
 {
-  "name": "AITHER \u2014 Personalised Weather Experience",
-  "short_name": "AITHER",
+  "name": "CLIMO — Personalised Weather Experience",
+  "short_name": "CLIMO",
   "description": "Modular personalised weather forecasting dashboard with live weather intelligence and interactive SVG scenes.",
   "start_url": "/",
   "scope": "/",

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AITHER — Personalised Weather Experience</title>
+  <title>CLIMO — Personalised Weather Experience</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#F5F3EE" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="AITHER" />
+  <meta name="apple-mobile-web-app-title" content="CLIMO" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
@@ -141,7 +141,7 @@
       background: transparent;
       border-color: color-mix(in srgb, var(--text-primary) 8%, transparent);
     }
-    .aither-scene-wrap {
+    .climo-scene-wrap {
       position: relative;
       width: 100%;
       height: 100%;
@@ -150,7 +150,7 @@
       border-radius: inherit;
       isolation: isolate;
     }
-    .aither-scene-env {
+    .climo-scene-env {
       position: absolute;
       inset: -2px;
       width: calc(100% + 4px);
@@ -158,7 +158,7 @@
       display: block;
       pointer-events: none;
     }
-    .aither-scene-cat {
+    .climo-scene-cat {
       position: relative;
       width: 100%;
       height: 100%;
@@ -950,7 +950,7 @@
     .widget-card[data-widget-type="cities"][data-w-size="small"] .w-city-row { padding: 6px 8px !important; }
 
     /* ==================== INTERACTIVE MASCOT CLICK REACTIONS ==================== */
-    .aither-mascot-hit {
+    .climo-mascot-hit {
       cursor: pointer;
       pointer-events: auto;
       outline: none !important;
@@ -959,19 +959,19 @@
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .aither-mascot-hit:focus,
-    .aither-mascot-hit:active,
-    .aither-mascot-hit:focus:not(:focus-visible),
-    .aither-scene-cat:focus {
+    .climo-mascot-hit:focus,
+    .climo-mascot-hit:active,
+    .climo-mascot-hit:focus:not(:focus-visible),
+    .climo-scene-cat:focus {
       outline: none !important;
       box-shadow: none !important;
     }
     /* Keyboard-only focus accessibility: silhouette glow + soft rounded scene ring (never a rectangular SVG box) */
-    .aither-mascot-hit:focus-visible {
+    .climo-mascot-hit:focus-visible {
       outline: none !important;
       filter: drop-shadow(0 0 6px rgba(255, 200, 10, 0.85));
     }
-    .aither-scene-wrap:has(.aither-mascot-hit:focus-visible) {
+    .climo-scene-wrap:has(.climo-mascot-hit:focus-visible) {
       box-shadow: inset 0 0 0 2.5px rgba(255, 200, 10, 0.72);
     }
     .mascot-wake-eyes {
@@ -994,9 +994,9 @@
     }
 
     /* Pause idle bob/blink/wind only for non-sleeping click reactions (sleeping uses smooth WAAPI playbackRate ramping) */
-    .aither-scene-wrap.is-reacting:not([data-scene-sleeping="1"]) .anim-mascot-bob,
-    .aither-scene-wrap.is-reacting .anim-mascot-blink,
-    .aither-scene-wrap.is-reacting .anim-mascot-wind {
+    .climo-scene-wrap.is-reacting:not([data-scene-sleeping="1"]) .anim-mascot-bob,
+    .climo-scene-wrap.is-reacting .anim-mascot-blink,
+    .climo-scene-wrap.is-reacting .anim-mascot-wind {
       animation-play-state: paused !important;
     }
 
@@ -1040,10 +1040,10 @@
       76%     { transform: scale(1.01, 1.01); }
       100%    { transform: scale(1, 1); }
     }
-    .aither-scene-wrap.react-sunny .mascot-react-group {
+    .climo-scene-wrap.react-sunny .mascot-react-group {
       animation: reactSunnyBody 1.65s cubic-bezier(0.25, 0.9, 0.3, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-sunny .mascot-eyes-wrap {
+    .climo-scene-wrap.react-sunny .mascot-eyes-wrap {
       animation: reactSunnyEyes 1.65s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
 
@@ -1061,10 +1061,10 @@
       44% { transform: scaleY(0.11); }
       48% { transform: scaleY(0.11); }
     }
-    .aither-scene-wrap.react-cloudy .mascot-react-group {
+    .climo-scene-wrap.react-cloudy .mascot-react-group {
       animation: reactCloudyTilt 1.75s cubic-bezier(0.36, 0, 0.24, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-cloudy .mascot-eyes-wrap {
+    .climo-scene-wrap.react-cloudy .mascot-eyes-wrap {
       animation: reactNaturalBlink 1.75s ease-in-out 1 forwards;
     }
 
@@ -1091,13 +1091,13 @@
       86%     { transform: translate(0.1px, 0px) rotate(0.3deg); }
       100%    { transform: translate(0, 0) rotate(0deg); }
     }
-    .aither-scene-wrap.react-rainy .mascot-react-group {
+    .climo-scene-wrap.react-rainy .mascot-react-group {
       animation: reactRainyBody 1.65s cubic-bezier(0.32, 0.82, 0.25, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-rainy .mascot-eyes-wrap {
+    .climo-scene-wrap.react-rainy .mascot-eyes-wrap {
       animation: reactRainyEyes 1.65s ease-in-out 1 forwards;
     }
-    .aither-scene-wrap.react-rainy .mascot-accessory-follow {
+    .climo-scene-wrap.react-rainy .mascot-accessory-follow {
       animation: reactCoatFollow 1.65s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
 
@@ -1116,13 +1116,13 @@
       74%      { transform: scaleY(0.14); }
       86%, 100%{ transform: scaleY(1); }
     }
-    .aither-scene-wrap.react-heavy-rain .mascot-react-group {
+    .climo-scene-wrap.react-heavy-rain .mascot-react-group {
       animation: reactHeavyRainHood 1.85s cubic-bezier(0.38, 0, 0.22, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-heavy-rain .mascot-eyes-wrap {
+    .climo-scene-wrap.react-heavy-rain .mascot-eyes-wrap {
       animation: reactAnnoyedSquint 1.85s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-heavy-rain .mascot-accessory-follow {
+    .climo-scene-wrap.react-heavy-rain .mascot-accessory-follow {
       animation: reactCoatFollow 1.85s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
 
@@ -1135,7 +1135,7 @@
       84%  { transform: translate(1.2px, -0.3px) rotate(-0.5deg); }
       100% { transform: translate(0, 0) rotate(0deg); }
     }
-    .aither-scene-wrap.react-windy .mascot-react-group {
+    .climo-scene-wrap.react-windy .mascot-react-group {
       animation: reactWindyDrift 1.9s cubic-bezier(0.37, 0, 0.33, 1) 1 forwards;
     }
 
@@ -1148,7 +1148,7 @@
       78%  { transform: translate(0.2px, 0.4px) rotate(0.3deg) scale(1.002, 0.998); }
       100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
     }
-    .aither-scene-wrap.react-storm .mascot-react-group {
+    .climo-scene-wrap.react-storm .mascot-react-group {
       animation: reactStormStartle 1.45s cubic-bezier(0.28, 0.85, 0.3, 1) 1 forwards;
     }
 
@@ -1167,26 +1167,26 @@
       82%      { transform: scaleY(0.88); }
       100%     { transform: scaleY(1); }
     }
-    .aither-scene-wrap.react-night-awake .mascot-react-group {
+    .climo-scene-wrap.react-night-awake .mascot-react-group {
       animation: reactNightDroop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
-    .aither-scene-wrap.react-night-awake .mascot-eyes-wrap {
+    .climo-scene-wrap.react-night-awake .mascot-eyes-wrap {
       animation: reactSleepyBlink 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .aither-scene-wrap.is-reacting .mascot-react-group,
-      .aither-scene-wrap.is-reacting .mascot-eyes-wrap,
-      .aither-scene-wrap.is-reacting .mascot-sleep-eyes,
-      .aither-scene-wrap.is-reacting .mascot-sleep-z,
-      .aither-scene-wrap.is-reacting .mascot-wake-eyes,
-      .aither-scene-wrap.is-reacting .mascot-accessory-follow {
+      .climo-scene-wrap.is-reacting .mascot-react-group,
+      .climo-scene-wrap.is-reacting .mascot-eyes-wrap,
+      .climo-scene-wrap.is-reacting .mascot-sleep-eyes,
+      .climo-scene-wrap.is-reacting .mascot-sleep-z,
+      .climo-scene-wrap.is-reacting .mascot-wake-eyes,
+      .climo-scene-wrap.is-reacting .mascot-accessory-follow {
         animation: none !important;
         transition: none !important;
       }
-      .aither-scene-wrap[data-scene-sleeping="1"] .mascot-night-pupils,
-      .aither-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-left,
-      .aither-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-right {
+      .climo-scene-wrap[data-scene-sleeping="1"] .mascot-night-pupils,
+      .climo-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-left,
+      .climo-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-right {
         transition: none !important;
       }
     }
@@ -1405,9 +1405,192 @@
     input[type="range"] {
       accent-color: var(--accent-primary);
     }
+
+    /* ==================== POLISHED PWA SPLASH & SHIMMER LOADING ==================== */
+    .climo-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-canvas, #F5F3EE);
+      color: var(--text-primary, #141C2E);
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.44s;
+      will-change: opacity, transform;
+    }
+    .climo-splash.is-hidden {
+      opacity: 0;
+      transform: scale(1.028);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .climo-splash-core {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 24px;
+    }
+    .climo-splash-icon-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .climo-splash-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 34px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary, #4668A8) 22%, transparent) 0%, transparent 70%);
+      animation: splashHalo 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .climo-splash-icon {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(20, 28, 46, 0.14), 0 2px 8px rgba(20, 28, 46, 0.08);
+      border: 1px solid color-mix(in srgb, var(--text-primary, #141C2E) 8%, transparent);
+      background: var(--bg-surface, #FFFFFF);
+      animation: splashFloat 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .climo-splash-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .climo-splash-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .climo-splash-title {
+      font-family: var(--font-display, 'Plus Jakarta Sans', 'Inter', sans-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      line-height: 1;
+    }
+    .climo-splash-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary, rgba(20, 28, 46, 0.62));
+      letter-spacing: 0.01em;
+    }
+    .climo-splash-bar {
+      width: 120px;
+      height: 3px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--text-primary, #141C2E) 10%, transparent);
+      margin-top: 2px;
+    }
+    .climo-splash-bar-fill {
+      width: 44%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary, #4668A8), var(--accent-secondary, #D97862));
+      animation: splashSlide 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes splashHalo {
+      0%, 100% { transform: scale(0.94); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes splashSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Directional Shimmer Skeletons for Widgets */
+    .climo-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--text-primary) 7%, var(--bg-surface-alt));
+    }
+    .climo-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--bg-surface) 55%, transparent) 50%,
+        transparent 100%
+      );
+      animation: climoShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes climoShimmer {
+      100% { transform: translateX(100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .climo-splash-icon,
+      .climo-splash-halo,
+      .climo-splash-bar-fill,
+      .climo-shimmer::after {
+        animation: none !important;
+      }
+      .climo-splash {
+        transition: opacity 0.2s ease, visibility 0.2s;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-500/20">
+  <!-- Polished Launch Splash Screen -->
+  <div id="climoSplash" class="climo-splash" role="status" aria-live="polite" aria-label="Loading CLIMO weather dashboard">
+    <div class="climo-splash-core">
+      <div class="climo-splash-icon-wrap">
+        <div class="climo-splash-halo" aria-hidden="true"></div>
+        <div class="climo-splash-icon">
+          <img src="/icon-192.png" alt="CLIMO" width="78" height="78" decoding="sync" />
+        </div>
+      </div>
+      <div class="climo-splash-brand">
+        <div class="climo-splash-title">CLIMO</div>
+        <div id="climoSplashStatus" class="climo-splash-sub">Syncing local atmosphere…</div>
+      </div>
+      <div class="climo-splash-bar" aria-hidden="true">
+        <div class="climo-splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__climoSplashStart = Date.now();
+      try {
+        var raw = localStorage.getItem('climo_weather_state_v1');
+        if (!raw) return;
+        var st = JSON.parse(raw);
+        var ap = st && st.appearance;
+        if (!ap) return;
+        var bg = null, ink = null, acc = null;
+        if (ap.customColors && ap.customColors.bg) {
+          bg = ap.customColors.bg; ink = ap.customColors.ink; acc = ap.customColors.accent1;
+        } else if (ap.themeId === 'midnight') {
+          bg = '#0E1526'; ink = '#F2F4F8'; acc = '#8DA8DE';
+        }
+        var root = document.documentElement;
+        if (bg) root.style.setProperty('--bg-canvas', bg);
+        if (ink) root.style.setProperty('--text-primary', ink);
+        if (acc) root.style.setProperty('--accent-primary', acc);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Full-Width Minimal Top Navigation Bar (Brand + Prominent Location Search Only) -->
   <header class="sticky top-0 z-30 w-full border-b transition-colors" style="background: var(--bg-surface); border-color: color-mix(in srgb, var(--text-primary) 11%, transparent); box-shadow: 0 3px 16px rgba(20, 28, 46, 0.065); padding-top: env(safe-area-inset-top);">
@@ -1420,7 +1603,7 @@
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </div>
-        <span class="font-display font-bold tracking-[0.06em] text-[15px] sm:text-base">AITHER</span>
+        <span class="font-display font-bold tracking-[0.06em] text-[15px] sm:text-base">CLIMO</span>
       </div>
 
       <!-- Prominent Interactive Location Search Field -->
@@ -1742,11 +1925,11 @@
             <span id="settingsProviderStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--bg-surface);">Live</span></div><div id="settingsLastUpdated" class="text-[11px] opacity-60">Updated just now</div><div class="hidden">
           </div>
           <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
-            AITHER runs live out-of-the-box via Open-Meteo (real-time forecasts + CAMS Air Quality) and connects seamlessly to your deployed <strong>AccuWeather Node.js Proxy</strong> so your AccuWeather API key never touches the browser.
+            CLIMO runs live out-of-the-box via Open-Meteo (real-time forecasts + CAMS Air Quality) and connects seamlessly to your deployed <strong>AccuWeather Node.js Proxy</strong> so your AccuWeather API key never touches the browser.
           </p>
           <div>
             <label class="block text-[11px] font-semibold mb-1">AccuWeather Proxy Base URL (Optional)</label>
-            <input id="proxyUrlInput" type="url" placeholder="https://your-aither-server.onrender.com" class="w-full px-3 py-2 rounded-xl text-xs outline-none" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);" />
+            <input id="proxyUrlInput" type="url" placeholder="https://your-climo-server.onrender.com" class="w-full px-3 py-2 rounded-xl text-xs outline-none" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);" />
             <p class="text-[10px] mt-1" style="color: var(--text-muted);">Leave blank to use Open-Meteo live weather (or automatic same-origin <code>/api/weather</code> when self-hosted).</p>
           </div>
           <div class="flex gap-2">
@@ -1784,12 +1967,12 @@
 
   <script>
     /* =========================================================================
-       AITHER — Personalised Weather Experience
+       CLIMO — Personalised Weather Experience
        Live Open-Meteo + AccuWeather Proxy Integration · 15 Modular Widgets
        Drag & Touch Resize Engine · 7 Living SVG Scenes · Coolors Palette Studio
        ========================================================================= */
 
-    const STORAGE_KEY = 'aither_weather_state_v1';
+    const STORAGE_KEY = 'climo_weather_state_v1';
     const LEGACY_STORAGE_KEY = 'aether_weather_state_v1';
 
     // Curated Signature Swatches
@@ -2592,11 +2775,11 @@
       }
     }
 
-    /* ==================== OFFICIAL AITHER BLACK CAT MASCOT SYSTEM ==================== */
+    /* ==================== OFFICIAL CLIMO BLACK CAT MASCOT SYSTEM ==================== */
     const mascotSvgCache = new Map();
 
     // Reusable compact transparent cat emblem (used in empty states & loading states)
-    function renderAitherCatEmblem(isSleeping = false) {
+    function renderClimoCatEmblem(isSleeping = false) {
       const eyes = isSleeping
         ? `<path d="M -36 -20 Q -24 -12 -11 -19" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />
            <path d="M 1 -13 Q 16 -5 30 -12" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />`
@@ -2609,7 +2792,7 @@
              <ellipse cx="5.5" cy="-25.5" rx="3.5" ry="6" transform="rotate(24 5.5 -25.5)" fill="#FFE566" opacity="0.82" />
            </g>`;
       return `
-        <svg viewBox="-74 -92 148 180" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" role="img" aria-label="AITHER cat mascot">
+        <svg viewBox="-74 -92 148 180" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" role="img" aria-label="CLIMO cat mascot">
           <ellipse cx="2" cy="80" rx="46" ry="5.5" fill="#0D0E12" opacity="0.16" />
           <g class="anim-mascot-bob">
             <path d="M -43 -42 C -35 -58 -24 -76 -16 -83 C -12 -86 -8 -81 -6 -72 L -3 -62 C 6 -63 16 -61 24 -57 C 34 -64 46 -73 53 -74 C 58 -75 59 -68 58 -56 C 58 -47 57 -41 56 -35 C 64 -23 65 -5 59 10 C 55 19 50 24 46 28 C 46 46 44 64 40 79 L 11 79 C 8 70 7 62 6 56 C -1 56 -9 55 -15 53 C -10 58 -6 59 -2 59 C -3 66 -5 73 -8 79 L -36 79 C -41 64 -44 45 -44 26 C -48 21 -54 13 -58 2 C -64 -15 -59 -33 -43 -42 Z" fill="#0D0E12" />
@@ -3250,7 +3433,7 @@
           <path d="M -20 212 Q 100 198 200 208 T 420 202 L 420 300 L -20 300 Z" fill="url(#${uid}_mist)" opacity="${isFog ? '0.58' : '0.35'}" />`;
       }
 
-      // Hero Layer: Official AITHER Black Cat Mascot (Identity 100% Preserved + Storm Raincoat & Synchronized Lightning Reaction + Subtle Natural Windy Drift)
+      // Hero Layer: Official CLIMO Black Cat Mascot (Identity 100% Preserved + Storm Raincoat & Synchronized Lightning Reaction + Subtle Natural Windy Drift)
       let pupilDx = 0, pupilDy = 0;
       if (weatherType === 'partly_cloudy') { pupilDx = 3.2; pupilDy = -3.4; }
 
@@ -3405,8 +3588,8 @@
         : '';
 
       const markup = `
-        <div class="aither-scene-wrap" data-scene-weather="${escapeHtml(weatherType)}" data-scene-time="${escapeHtml(timeOfDay)}" data-scene-sleeping="${isSleeping ? '1' : '0'}"${isSleeping ? ' data-night-state="sleeping"' : ''}>
-          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" class="aither-scene-env" aria-hidden="true">
+        <div class="climo-scene-wrap" data-scene-weather="${escapeHtml(weatherType)}" data-scene-time="${escapeHtml(timeOfDay)}" data-scene-sleeping="${isSleeping ? '1' : '0'}"${isSleeping ? ' data-night-state="sleeping"' : ''}>
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" class="climo-scene-env" aria-hidden="true">
             <defs>
               <linearGradient id="${uid}_sky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="${p.skyTop}" />
@@ -3469,8 +3652,8 @@
             ${frontAtmosphere}
           </svg>
 
-          <!-- Centered Uncropped Official AITHER Cat Mascot -->
-          <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" class="aither-scene-cat" role="img" aria-label="AITHER weather cat mascot">
+          <!-- Centered Uncropped Official CLIMO Cat Mascot -->
+          <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" class="climo-scene-cat" role="img" aria-label="CLIMO weather cat mascot">
             <defs>
               <clipPath id="${uid}_cat_face">
                 <path d="M -43 -42 C -35 -58 -24 -76 -16 -83 C -12 -86 -8 -81 -6 -72 L -3 -62 C 6 -63 16 -61 24 -57 C 34 -64 46 -73 53 -74 C 58 -75 59 -68 58 -56 C 58 -47 57 -41 56 -35 C 64 -23 65 -5 59 10 C 55 19 50 24 46 28 C 46 46 44 64 40 79 L 11 79 C 8 70 7 62 6 56 C -1 56 -9 55 -15 53 C -10 58 -6 59 -2 59 C -3 66 -5 73 -8 79 L -36 79 C -41 64 -44 45 -44 26 C -48 21 -54 13 -58 2 C -64 -15 -59 -33 -43 -42 Z" />
@@ -3484,7 +3667,7 @@
             <g transform="${catTransform}">
               ${catShadowMarkup}
               <g class="${catAnimClass}">
-                <g class="mascot-react-group aither-mascot-hit" data-mascot-interactive="1" role="button" tabindex="0" aria-label="Tap AITHER cat mascot">
+                <g class="mascot-react-group climo-mascot-hit" data-mascot-interactive="1" role="button" tabindex="0" aria-label="Tap CLIMO cat mascot">
                   ${accessoryBack}
                   <path d="M -43 -42 C -35 -58 -24 -76 -16 -83 C -12 -86 -8 -81 -6 -72 L -3 -62 C 6 -63 16 -61 24 -57 C 34 -64 46 -73 53 -74 C 58 -75 59 -68 58 -56 C 58 -47 57 -41 56 -35 C 64 -23 65 -5 59 10 C 55 19 50 24 46 28 C 46 46 44 64 40 79 L 11 79 C 8 70 7 62 6 56 C -1 56 -9 55 -15 53 C -10 58 -6 59 -2 59 C -3 66 -5 73 -8 79 L -36 79 C -41 64 -44 45 -44 26 C -48 21 -54 13 -58 2 C -64 -15 -59 -33 -43 -42 Z" fill="#0D0E12" />
                   ${catArmsMarkup}
@@ -3736,10 +3919,33 @@
         if (widget.type === 'illustration') {
           return renderWeatherSceneMarkup(resolveMascotState(null));
         }
-        return `<div class="flex-1 flex flex-col justify-between animate-pulse">
-          <div class="h-3 w-24 rounded-full" style="background: var(--bg-surface-alt);"></div>
-          <div class="h-10 w-28 rounded-2xl" style="background: var(--bg-surface-alt);"></div>
-          <div class="h-3 w-3/4 rounded-full" style="background: var(--bg-surface-alt);"></div>
+        if (widget.type === 'hourly') {
+          return `<div class="flex-1 flex flex-col justify-between gap-2.5">
+            <div class="h-3 w-28 rounded-full climo-shimmer"></div>
+            <div class="flex items-center gap-2 overflow-hidden">
+              ${Array.from({ length: 7 }, () => '<div class="h-16 flex-1 min-w-[58px] rounded-2xl climo-shimmer"></div>').join('')}
+            </div>
+          </div>`;
+        }
+        if (widget.type === 'daily') {
+          return `<div class="flex-1 flex flex-col justify-between gap-2">
+            <div class="h-3 w-28 rounded-full climo-shimmer"></div>
+            <div class="flex-1 flex flex-col justify-around gap-1.5">
+              ${Array.from({ length: 5 }, () => '<div class="h-4 w-full rounded-full climo-shimmer"></div>').join('')}
+            </div>
+          </div>`;
+        }
+        return `<div class="flex-1 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div class="h-3.5 w-24 rounded-full climo-shimmer"></div>
+            <div class="h-5 w-16 rounded-full climo-shimmer"></div>
+          </div>
+          <div class="h-12 w-32 rounded-2xl climo-shimmer"></div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <div class="h-3 rounded-full climo-shimmer"></div>
+            <div class="h-3 rounded-full climo-shimmer"></div>
+            <div class="h-3 rounded-full climo-shimmer"></div>
+          </div>
         </div>`;
       }
 
@@ -4309,7 +4515,7 @@
         grid.innerHTML = '';
         const emptySlot = document.getElementById('emptyMascotSlot');
         if (emptySlot && !emptySlot.innerHTML.trim()) {
-          emptySlot.innerHTML = renderAitherCatEmblem(resolveTimeOfDay(weather) === 'night');
+          emptySlot.innerHTML = renderClimoCatEmblem(resolveTimeOfDay(weather) === 'night');
         }
         empty.classList.remove('hidden');
         lucide.createIcons();
@@ -4608,8 +4814,8 @@
       });
 
       // ResizeObserver-powered 4-tier responsive adaptation for Hourly Forecast widgets
-      if (window._aitherHourlyRO) {
-        window._aitherHourlyRO.disconnect();
+      if (window._climoHourlyRO) {
+        window._climoHourlyRO.disconnect();
       }
       const applyHourlyResponsiveLayout = (hw, cardW, cardH) => {
         const w = cardW || hw.offsetWidth;
@@ -4657,12 +4863,12 @@
       };
 
       // Unified Border-Box ResizeObserver for ALL 15 widget types (prevents padding-induced feedback loops & flicker)
-      if (window._aitherWidgetRO) {
-        window._aitherWidgetRO.disconnect();
+      if (window._climoWidgetRO) {
+        window._climoWidgetRO.disconnect();
       }
-      if (window._aitherROFrame) {
-        cancelAnimationFrame(window._aitherROFrame);
-        window._aitherROFrame = null;
+      if (window._climoROFrame) {
+        cancelAnimationFrame(window._climoROFrame);
+        window._climoROFrame = null;
       }
       const applyWidgetResponsiveLayout = (card) => {
         if (!card || !card.isConnected) return;
@@ -4718,13 +4924,13 @@
 
       if (typeof ResizeObserver !== 'undefined') {
         const pendingCards = new Set();
-        window._aitherWidgetRO = new ResizeObserver(entries => {
+        window._climoWidgetRO = new ResizeObserver(entries => {
           for (const entry of entries) {
             pendingCards.add(entry.target);
           }
-          if (!window._aitherROFrame) {
-            window._aitherROFrame = requestAnimationFrame(() => {
-              window._aitherROFrame = null;
+          if (!window._climoROFrame) {
+            window._climoROFrame = requestAnimationFrame(() => {
+              window._climoROFrame = null;
               pendingCards.forEach(c => applyWidgetResponsiveLayout(c));
               pendingCards.clear();
             });
@@ -4732,7 +4938,7 @@
         });
         grid.querySelectorAll('.widget-card').forEach(card => {
           applyWidgetResponsiveLayout(card);
-          window._aitherWidgetRO.observe(card, { box: 'border-box' });
+          window._climoWidgetRO.observe(card, { box: 'border-box' });
         });
       } else {
         grid.querySelectorAll('.widget-card').forEach(card => applyWidgetResponsiveLayout(card));
@@ -4752,7 +4958,7 @@
         const trigger = (e) => {
           if (state.editMode) return;
           e.stopPropagation();
-          triggerMascotReaction(hit.closest('.aither-scene-wrap'));
+          triggerMascotReaction(hit.closest('.climo-scene-wrap'));
         };
         hit.addEventListener('click', trigger);
         hit.addEventListener('keydown', e => {
@@ -5334,6 +5540,7 @@
       const active = getActiveCity();
       await fetchWeatherForCity(active, force);
       renderDashboard();
+      dismissSplash();
 
       // Fetch location-aware nearby settlements around active city + remaining saved cities
       const others = state.cities.filter(c => c.id !== active.id);
@@ -5633,7 +5840,7 @@
         saveState();
         document.getElementById('settingsModal').classList.remove('open');
         refreshAllWeather(true);
-        showToast('AITHER restored to factory defaults', 'success');
+        showToast('CLIMO restored to factory defaults', 'success');
       };
 
       // Status Banner Action
@@ -6254,8 +6461,24 @@
       });
     }
 
+    /* ==================== SPLASH DISMISSAL ==================== */
+    let splashDismissed = false;
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      const el = document.getElementById('climoSplash');
+      if (!el) return;
+      const elapsed = Date.now() - (window.__climoSplashStart || Date.now());
+      const delay = Math.max(0, 420 - elapsed);
+      setTimeout(() => {
+        el.classList.add('is-hidden');
+        setTimeout(() => el.remove(), 480);
+      }, delay);
+    }
+
     /* ==================== INIT ==================== */
     function init() {
+      setTimeout(dismissSplash, 2600);
       loadState();
       applyAppearance();
       bindGlobalEvents();

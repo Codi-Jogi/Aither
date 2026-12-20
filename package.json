@@ -1,7 +1,7 @@
 {
-  "name": "aither-weather-app",
+  "name": "climo-weather-app",
   "version": "1.0.0",
-  "description": "AITHER — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
+  "description": "CLIMO — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

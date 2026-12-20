@@ -1,6 +1,6 @@
-# AITHER — Personalised Weather Experience
+# CLIMO — Personalised Weather Experience
 
-AITHER is a modular, highly customisable weather forecasting web application featuring live weather intelligence, 7 animated SVG weather scenes, a 15-widget drag-and-resize home-screen dashboard, an Apple Liquid Glass–inspired design system, and a secure Node.js proxy for the official AccuWeather API.
+CLIMO is a modular, highly customisable weather forecasting web application featuring live weather intelligence, 7 animated SVG weather scenes, a 15-widget drag-and-resize home-screen dashboard, an Apple Liquid Glass–inspired design system, and a secure Node.js proxy for the official AccuWeather API.
 
 ## Quick Start (Local Development)
 
@@ -16,7 +16,7 @@ AITHER is a modular, highly customisable weather forecasting web application fea
    ```bash
    npm start
    ```
-4. Open `http://localhost:3000`. In AITHER Settings, enter your deployed server HTTPS URL (or leave blank to use live Open-Meteo weather + CAMS Air Quality in standalone mode).
+4. Open `http://localhost:3000`. In CLIMO Settings, enter your deployed server HTTPS URL (or leave blank to use live Open-Meteo weather + CAMS Air Quality in standalone mode).
 
 ## Deployment
 

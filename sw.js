@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aither-pwa-v1';
+const CACHE_NAME = 'climo-pwa-v1';
 const APP_SHELL = [
   '/',
   '/manifest.json',
