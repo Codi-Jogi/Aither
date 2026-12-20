@@ -1,7 +1,7 @@
 {
-  "name": "climo-weather-app",
+  "name": "climio-weather-app",
   "version": "1.0.0",
-  "description": "CLIMO — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
+  "description": "CLIMIO — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

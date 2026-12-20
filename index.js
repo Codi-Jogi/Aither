@@ -218,7 +218,7 @@ app.get('*', (_req, res) => {
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log('CLIMO server listening on http://localhost:' + PORT);
+    console.log('CLIMIO server listening on http://localhost:' + PORT);
   });
 }
 
