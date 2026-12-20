@@ -189,6 +189,27 @@ app.get('/api/weather/bundle', async (req, res) => {
   }
 });
 
+// Serve PWA assets explicitly from root so Vercel bundles & serves them cleanly
+app.get('/manifest.json', (_req, res) => {
+  res.setHeader('Content-Type', 'application/manifest+json');
+  res.sendFile(path.join(__dirname, 'manifest.json'));
+});
+app.get('/sw.js', (_req, res) => {
+  res.setHeader('Content-Type', 'application/javascript');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'sw.js'));
+});
+app.get('/icon-192.png', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'icon-192.png'));
+});
+app.get('/icon-512.png', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'icon-512.png'));
+});
+app.get('/apple-touch-icon.png', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'apple-touch-icon.png'));
+});
+
 // Serve frontend
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('*', (_req, res) => {
