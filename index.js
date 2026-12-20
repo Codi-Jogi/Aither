@@ -1,3 +1,4 @@
+```javascript
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -155,4 +156,49 @@ app.get('/api/weather/bundle', async (req, res) => {
       timezone: geo.TimeZone?.Name || 'UTC',
       updatedAt: new Date().toISOString(),
       current: {
-        localIso: cur.LocalObservationDate
+        localIso: cur.LocalObservationDateTime.slice(0, 16),
+        tempC: cur.Temperature?.Metric?.Value,
+        realFeelC: cur.RealFeelTemperature?.Metric?.Value ?? cur.Temperature?.Metric?.Value,
+        condition: cur.WeatherText,
+        scene: mapped.scene,
+        icon: mapped.icon,
+        isDay: Boolean(cur.IsDayTime),
+        humidity: cur.RelativeHumidity,
+        dewPointC: cur.DewPoint?.Metric?.Value ?? 12,
+        windSpeedKmh: cur.Wind?.Speed?.Metric?.Value ?? 0,
+        windGustKmh: cur.WindGust?.Speed?.Metric?.Value ?? 0,
+        windDirDeg: cur.Wind?.Direction?.Degrees ?? 0,
+        uvIndex: cur.UVIndexFloat ?? cur.UVIndex ?? 0,
+        visibilityM: (cur.Visibility?.Metric?.Value ?? 10) * 1000,
+        cloudCover: cur.CloudCover ?? 0,
+        pressureHpa: cur.Pressure?.Metric?.Value ?? 1013,
+        precipMm: cur.Precip1hr?.Metric?.Value ?? 0
+      },
+      astronomy: {
+        sunriseIso: firstDay?.Sun?.Rise ? firstDay.Sun.Rise.slice(0, 16) : null,
+        sunsetIso: firstDay?.Sun?.Set ? firstDay.Sun.Set.slice(0, 16) : null
+      },
+      hourly,
+      daily,
+      aqi: null,
+      alerts: dailyObj.Headline?.Text ? [{ level: 'info', title: 'AccuWeather Headline', detail: dailyObj.Headline.Text }] : []
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// Serve frontend
+app.use(express.static(path.join(__dirname, 'public')));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`AITHER server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
+```
