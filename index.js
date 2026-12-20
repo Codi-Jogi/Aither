@@ -157,16 +157,20 @@ app.get('/api/weather/bundle', async (req, res) => {
       current: {
         localIso: cur.LocalObservationDateTime.slice(0, 16),
         tempC: cur.Temperature?.Metric?.Value,
-        realFeelC: cur.RealFeelTemperature?.Metric?.Value ?? cur.Temperature?.Metric?.Value,
-        condition: cur.WeatherText,
-        scene: mapped.scene,
-        icon: mapped.icon,
-        isDay: Boolean(cur.IsDayTime),
-        humidity: cur.RelativeHumidity,
-        dewPointC: cur.DewPoint?.Metric?.Value ?? 12,
-        windSpeedKmh: cur.Wind?.Speed?.Metric?.Value ?? 0,
-        windGustKmh: cur.WindGust?.Speed?.Metric?.Value ?? 0,
-        windDirDeg: cur.Wind?.Direction?.Degrees ?? 0,
+// Serve frontend
+app.use(express.static(path.join(__dirname, 'public')));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`AITHER server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
+
         uvIndex: cur.UVIndexFloat ?? cur.UVIndex ?? 0,
         visibilityM: (cur.Visibility?.Metric?.Value ?? 10) * 1000,
         cloudCover: cur.CloudCover ?? 0,
