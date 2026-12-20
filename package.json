@@ -1,11 +1,11 @@
 {
   "name": "aither-weather-app",
   "version": "1.0.0",
-  "description": "AITHER \u2014 Personalised Weather Experience with secure AccuWeather API Node.js proxy",
-  "main": "server/index.js",
+  "description": "AITHER — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
+  "main": "index.js",
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
   "engines": {
     "node": ">=18.0.0"
