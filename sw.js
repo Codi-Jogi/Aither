@@ -1,4 +1,4 @@
-const CACHE_NAME = 'climio-pwa-v1';
+const CACHE_NAME = 'climio-pwa-v6';
 const APP_SHELL = [
   '/',
   '/manifest.json',

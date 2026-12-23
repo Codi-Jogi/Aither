@@ -1,12 +1,12 @@
 {
-  "name": "CLIMIO — Personalised Weather Experience",
+  "name": "CLIMIO \u2014 Personalised Weather Experience",
   "short_name": "CLIMIO",
   "description": "Modular personalised weather forecasting dashboard with live weather intelligence and interactive SVG scenes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#F5F3EE",
+  "background_color": "#F3F0FA",
+  "theme_color": "#F3F0FA",
   "icons": [
     {
       "src": "/icon-192.png",
