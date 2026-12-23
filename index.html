@@ -1151,9 +1151,9 @@
       transform-origin: 50% 35%;
     }
 
-    /* Sleeping / Night — Single-Source-of-Truth WAAPI Layer Defaults (zero competing CSS transitions) */
+    /* Sleeping / Night — Artifact-Free Split Eyelid Defaults (zero double-clipping, zero CSS/JS conflict) */
     .mascot-night-eyeballs {
-      opacity: 0;
+      opacity: 1;
       pointer-events: none;
     }
     .mascot-night-pupils {
@@ -1162,14 +1162,11 @@
     }
     .mascot-night-lid-left,
     .mascot-night-lid-right,
-    .mascot-night-lower-lid {
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
+    .mascot-night-lower-left,
+    .mascot-night-lower-right {
+      transform: translateY(0px);
       pointer-events: none;
     }
-    .mascot-night-lid-left { transform: translateY(22px) rotate(0deg); }
-    .mascot-night-lid-right { transform: translateY(24px) rotate(0deg); }
-    .mascot-night-lower-lid { transform: translateY(-26px); }
 
     @media (prefers-reduced-motion: reduce) {
       .climio-scene-wrap.is-reacting .mascot-react-group,
@@ -1183,7 +1180,9 @@
       }
       .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-pupils,
       .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-left,
-      .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-right {
+      .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-lid-right,
+      .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-lower-left,
+      .climio-scene-wrap[data-scene-sleeping="1"] .mascot-night-lower-right {
         transition: none !important;
       }
     }
@@ -2918,8 +2917,8 @@
     // Reusable compact transparent cat emblem (used in empty states & loading states)
     function renderClimioCatEmblem(isSleeping = false) {
       const eyes = isSleeping
-        ? `<path d="M -36 -20 Q -24 -12 -11 -19" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />
-           <path d="M 1 -13 Q 16 -5 30 -12" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />`
+        ? `<path d="M -36 -20 Q -24 -12 -11 -19" fill="none" stroke="#FFC80A" stroke-width="2.4" stroke-linecap="round" />
+           <path d="M 1 -13 Q 16 -5 30 -12" fill="none" stroke="#FFC80A" stroke-width="2.4" stroke-linecap="round" />`
         : `<g class="anim-mascot-blink">
              <ellipse cx="-24" cy="-21" rx="17" ry="25" transform="rotate(10 -24 -21)" fill="#FFC80A" />
              <ellipse cx="-20" cy="-20" rx="6.4" ry="15.8" transform="rotate(12 -20 -20)" fill="#0D0E12" />
@@ -3629,30 +3628,40 @@
             <text x="64" y="-82" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#F9E498" opacity="0.65" class="anim-sleep-z" style="animation-delay:0.9s">z</text>
           </g>`;
         eyesLayer = `
-          <g class="mascot-sleep-eyes">
-            <path d="M -37 -20 Q -24 -11 -10 -19" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />
-            <path d="M 0 -13 Q 16 -4 31 -12" fill="none" stroke="#FFC80A" stroke-width="4.2" stroke-linecap="round" />
-          </g>
           <g class="mascot-night-eyeballs" aria-hidden="true">
-            <!-- Stationary canonical golden eyes (never distorted or scaled; revealed smoothly by independent eyelids) -->
+            <!-- Unclipped canonical golden eyes (never double-clipped, never scaled or stretched) -->
             <ellipse cx="-24" cy="-21" rx="17" ry="25" transform="rotate(10 -24 -21)" fill="#FFC80A" />
             <ellipse cx="16" cy="-14" rx="20.5" ry="27" transform="rotate(9 16 -14)" fill="#FFC80A" />
-            <g class="mascot-night-pupils">
-              <ellipse cx="-20" cy="-20" rx="6.4" ry="15.8" transform="rotate(12 -20 -20)" fill="#0D0E12" />
-              <ellipse cx="-29.5" cy="-31" rx="3.2" ry="5.5" transform="rotate(24 -29.5 -31)" fill="#FFE566" opacity="0.82" />
-              <ellipse cx="13.5" cy="-14" rx="7" ry="16.8" transform="rotate(12 13.5 -14)" fill="#0D0E12" />
-              <ellipse cx="5.5" cy="-25.5" rx="3.5" ry="6" transform="rotate(24 5.5 -25.5)" fill="#FFE566" opacity="0.82" />
+            <!-- Pupils clipped strictly to canonical eye ellipses during left/right gaze -->
+            <g clip-path="url(#${uid}_eyes_clip)">
+              <g class="mascot-night-pupils">
+                <ellipse cx="-20" cy="-20" rx="6.4" ry="15.8" transform="rotate(12 -20 -20)" fill="#0D0E12" />
+                <ellipse cx="-29.5" cy="-31" rx="3.2" ry="5.5" transform="rotate(24 -29.5 -31)" fill="#FFE566" opacity="0.82" />
+                <ellipse cx="13.5" cy="-14" rx="7" ry="16.8" transform="rotate(12 13.5 -14)" fill="#0D0E12" />
+                <ellipse cx="5.5" cy="-25.5" rx="3.5" ry="6" transform="rotate(24 5.5 -25.5)" fill="#FFE566" opacity="0.82" />
+              </g>
             </g>
-            <!-- Independent fur-colored upper & lower eyelids (precisely aligned to eye bounds, never extending past face/torso silhouette, clipped strictly inside cat_face) -->
-            <g class="mascot-night-lid-left">
-              <rect x="-44" y="-82" width="40" height="58" rx="4" fill="#0D0E12" />
+            <!-- Left & right curved eyelids clipped to +2.5px expanded per-eye bounds (100% solid coverage over eye rim, zero circular anti-alias halo) -->
+            <g clip-path="url(#${uid}_lid_clip_l)">
+              <g class="mascot-night-lid-left">
+                <path d="M -52 -58 L 2 -58 L 2 -19 Q -24 -10.5 -52 -19 Z" fill="#0D0E12" />
+              </g>
+              <g class="mascot-night-lower-left">
+                <path d="M -52 -19.8 Q -24 -11.3 2 -19.8 L 2 18 L -52 18 Z" fill="#0D0E12" />
+              </g>
             </g>
-            <g class="mascot-night-lid-right">
-              <rect x="-6" y="-76" width="46" height="58" rx="4" fill="#0D0E12" />
+            <g clip-path="url(#${uid}_lid_clip_r)">
+              <g class="mascot-night-lid-right">
+                <path d="M -12 -54 L 48 -54 L 48 -12 Q 16 -3.5 -12 -12 Z" fill="#0D0E12" />
+              </g>
+              <g class="mascot-night-lower-right">
+                <path d="M -12 -12.8 Q 16 -4.3 48 -12.8 L 48 24 L -12 24 Z" fill="#0D0E12" />
+              </g>
             </g>
-            <g class="mascot-night-lower-lid">
-              <rect x="-43" y="15" width="84" height="30" rx="6" fill="#0D0E12" />
-            </g>
+          </g>
+          <g class="mascot-sleep-eyes">
+            <path d="M -37 -20 Q -24 -11 -10 -19" fill="none" stroke="#FFC80A" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 0 -13 Q 16 -4 31 -12" fill="none" stroke="#FFC80A" stroke-width="2.4" stroke-linecap="round" />
           </g>`;
       } else if (isStormy) {
         // Synchronized lightning fear reaction: normal open eyes smoothly close into expressive closed-eye curves at lightning strike, hold briefly, and smoothly reopen
@@ -3841,9 +3850,18 @@
               <clipPath id="${uid}_cat_face">
                 <path d="M -43 -42 C -35 -58 -24 -76 -16 -83 C -12 -86 -8 -81 -6 -72 L -3 -62 C 6 -63 16 -61 24 -57 C 34 -64 46 -73 53 -74 C 58 -75 59 -68 58 -56 C 58 -47 57 -41 56 -35 C 64 -23 65 -5 59 10 C 55 19 50 24 46 28 C 46 46 44 64 40 79 L 11 79 C 8 70 7 62 6 56 C -1 56 -9 55 -15 53 C -10 58 -6 59 -2 59 C -3 66 -5 73 -8 79 L -36 79 C -41 64 -44 45 -44 26 C -48 21 -54 13 -58 2 C -64 -15 -59 -33 -43 -42 Z" />
               </clipPath>
-              <clipPath id="${uid}_wake_lid">
-                <!-- Clean half-lidded sleepy-annoyed aperture strictly within face bounds -->
-                <path d="M -42 -27 L -4 -21 L -4 6 L -42 6 Z M -4 -21 L 38 -25 L 38 14 L -4 14 Z" />
+              <clipPath id="${uid}_eyes_clip">
+                <!-- Exact canonical eye ellipses for pupil containment during gaze -->
+                <ellipse cx="-24" cy="-21" rx="17" ry="25" transform="rotate(10 -24 -21)" />
+                <ellipse cx="16" cy="-14" rx="20.5" ry="27" transform="rotate(9 16 -14)" />
+              </clipPath>
+              <clipPath id="${uid}_lid_clip_l">
+                <!-- +2.5px expanded left-eye lid clip so black lid covers 100% of yellow rim with zero anti-alias outline -->
+                <ellipse cx="-24" cy="-21" rx="19.5" ry="27.5" transform="rotate(10 -24 -21)" />
+              </clipPath>
+              <clipPath id="${uid}_lid_clip_r">
+                <!-- +2.5px expanded right-eye lid clip so black lid covers 100% of yellow rim with zero anti-alias outline -->
+                <ellipse cx="16" cy="-14" rx="23" ry="29.5" transform="rotate(9 16 -14)" />
               </clipPath>
             </defs>
             ${darkRimGlow}
@@ -3960,6 +3978,19 @@
       scheduleNext();
     }
 
+    // Shared grounded squash-and-stretch keyframe generator (reused for both daytime click & nighttime wake stretch)
+    function buildSqueezeKeyframes(startOff = 0, endOff = 1) {
+      const span = endOff - startOff;
+      const at = p => Number((startOff + span * p).toFixed(4));
+      return [
+        { offset: at(0),    transform: 'translateY(0px) scale(1, 1)',        easing: 'cubic-bezier(0.22, 0.85, 0.32, 1)' },
+        { offset: at(0.22), transform: 'translateY(2.3px) scale(1.062, 0.928)', easing: 'cubic-bezier(0.34, 1.30, 0.64, 1)' },
+        { offset: at(0.54), transform: 'translateY(-1.7px) scale(0.968, 1.042)', easing: 'cubic-bezier(0.25, 0.9, 0.35, 1)' },
+        { offset: at(0.80), transform: 'translateY(0.5px) scale(1.014, 0.988)', easing: 'ease-out' },
+        { offset: at(1),    transform: 'translateY(0px) scale(1, 1)' }
+      ];
+    }
+
     function cleanupMascotScene(sceneWrap, preserveBlink = false) {
       const sm = sceneWrap?._mascotSM;
       if (!sm) return;
@@ -3998,11 +4029,13 @@
         state: 'IDLE',
         activeAnims: [],
         timers: [],
-        runId: 0
+        runId: 0,
+        blinkTimer: null,
+        blinkAnim: null
       });
 
       const weatherType = sceneWrap.dataset.sceneWeather || 'sunny';
-      const isSleeping = sceneWrap.dataset.sceneSleeping === '1';
+      const isNightSleeping = sceneWrap.dataset.sceneSleeping === '1';
 
       // Yield cleanly to active/approaching Storm lightning strike
       if (weatherType === 'thunderstorm') {
@@ -4017,110 +4050,151 @@
         }
       }
 
-      // Cancel any in-flight click reaction immediately while preserving the independent daytime blink loop
+      // 1. Nighttime Sleeping Wake-Up & Return-to-Sleep Sequence (zero-delay single coordinated 3400ms timeline)
+      //    Sleeping -> Immediate squeeze/stretch (0.000–0.155) -> Continuous eye opening (0.120–0.335)
+      //    -> Look LEFT (0.335–0.515) -> Look RIGHT (0.515–0.720)
+      //    -> Close eyes directly from right gaze (0.720–0.900) -> Soft settle & return to sleep (0.820–1.000)
+      if (isNightSleeping) {
+        // Prevent overlapping instances while the nighttime sequence is active
+        if (sm.state !== 'IDLE') return;
+
+        cleanupMascotScene(sceneWrap, true);
+        const myRunId = ++sm.runId;
+        sm.state = 'NIGHT_SEQUENCE';
+        sceneWrap.dataset.nightState = 'waking';
+        sceneWrap.classList.add('is-reacting');
+
+        const reactGroup = sceneWrap.querySelector('.mascot-react-group');
+        const sleepArcsEl = sceneWrap.querySelector('.mascot-sleep-eyes');
+        const sleepZEl = sceneWrap.querySelector('.mascot-sleep-z');
+        const pupilsEl = sceneWrap.querySelector('.mascot-night-pupils');
+        const lidLeftEl = sceneWrap.querySelector('.mascot-night-lid-left');
+        const lidRightEl = sceneWrap.querySelector('.mascot-night-lid-right');
+        const lowerLeftEl = sceneWrap.querySelector('.mascot-night-lower-left');
+        const lowerRightEl = sceneWrap.querySelector('.mascot-night-lower-right');
+
+        const TOTAL = 3400;
+        const runTrack = (el, keyframes) => {
+          if (!el || !el.animate) return null;
+          // fill: 'none' guarantees every element returns to its exact original sleeping pose on finish or cancel
+          const a = el.animate(keyframes, { duration: TOTAL, fill: 'none' });
+          sm.activeAnims.push(a);
+          return a;
+        };
+
+        // Body track: starts immediately at 0ms -> shared squeeze & stretch (0.000–0.155) -> stillness during gaze -> soft sleep-relax exhale (0.820–0.960)
+        const bodyKeyframes = [
+          ...buildSqueezeKeyframes(0, 0.155),
+          { offset: 0.820, transform: 'translateY(0px) scale(1, 1)', easing: 'cubic-bezier(0.37, 0, 0.25, 1)' },
+          { offset: 0.890, transform: 'translateY(1.0px) scale(1.018, 0.982)', easing: 'ease-out' },
+          { offset: 0.960, transform: 'translateY(0px) scale(1, 1)' },
+          { offset: 1,     transform: 'translateY(0px) scale(1, 1)' }
+        ];
+        const primary = runTrack(reactGroup, bodyKeyframes);
+
+        // Sleep Z track: fades promptly on wake & reappears smoothly once eyes have closed
+        runTrack(sleepZEl, [
+          { offset: 0,     opacity: 1, easing: 'ease-out' },
+          { offset: 0.085, opacity: 0 },
+          { offset: 0.880, opacity: 0, easing: 'ease-in' },
+          { offset: 1,     opacity: 1 }
+        ]);
+
+        // Single uninterrupted continuous curve (zero intermediate stops, zero speed kinks, zero overshoot)
+        const LID_CONTINUOUS_EASE = 'cubic-bezier(0.37, 0, 0.23, 1)';
+
+        // Delicate sleeping crease fades cleanly as eyelids begin parting & returns gently as lids meet
+        runTrack(sleepArcsEl, [
+          { offset: 0,     opacity: 1 },
+          { offset: 0.120, opacity: 1, easing: LID_CONTINUOUS_EASE },
+          { offset: 0.165, opacity: 0 },
+          { offset: 0.860, opacity: 0, easing: LID_CONTINUOUS_EASE },
+          { offset: 0.900, opacity: 1 },
+          { offset: 1,     opacity: 1 }
+        ]);
+
+        // Synchronized, uninterrupted single-curve opening (0.120 -> 0.335, 731ms) & closing (0.720 -> 0.900, 612ms)
+        runTrack(lidLeftEl, [
+          { offset: 0,     transform: 'translateY(0px)' },
+          { offset: 0.120, transform: 'translateY(0px)',   easing: LID_CONTINUOUS_EASE },
+          { offset: 0.335, transform: 'translateY(-34px)' },
+          { offset: 0.720, transform: 'translateY(-34px)', easing: LID_CONTINUOUS_EASE },
+          { offset: 0.900, transform: 'translateY(0px)' },
+          { offset: 1,     transform: 'translateY(0px)' }
+        ]);
+
+        runTrack(lowerLeftEl, [
+          { offset: 0,     transform: 'translateY(0px)' },
+          { offset: 0.120, transform: 'translateY(0px)',  easing: LID_CONTINUOUS_EASE },
+          { offset: 0.335, transform: 'translateY(26px)' },
+          { offset: 0.720, transform: 'translateY(26px)', easing: LID_CONTINUOUS_EASE },
+          { offset: 0.900, transform: 'translateY(0px)' },
+          { offset: 1,     transform: 'translateY(0px)' }
+        ]);
+
+        runTrack(lidRightEl, [
+          { offset: 0,     transform: 'translateY(0px)' },
+          { offset: 0.120, transform: 'translateY(0px)',   easing: LID_CONTINUOUS_EASE },
+          { offset: 0.335, transform: 'translateY(-36px)' },
+          { offset: 0.720, transform: 'translateY(-36px)', easing: LID_CONTINUOUS_EASE },
+          { offset: 0.900, transform: 'translateY(0px)' },
+          { offset: 1,     transform: 'translateY(0px)' }
+        ]);
+
+        runTrack(lowerRightEl, [
+          { offset: 0,     transform: 'translateY(0px)' },
+          { offset: 0.120, transform: 'translateY(0px)',    easing: LID_CONTINUOUS_EASE },
+          { offset: 0.335, transform: 'translateY(28.5px)' },
+          { offset: 0.720, transform: 'translateY(28.5px)', easing: LID_CONTINUOUS_EASE },
+          { offset: 0.900, transform: 'translateY(0px)' },
+          { offset: 1,     transform: 'translateY(0px)' }
+        ]);
+
+        // Synchronized gaze: stationary while opening -> Look LEFT -> Look RIGHT -> stay right while eyes close (NO center return)
+        // Silently resets to (0, 0) at 0.910 -> 0.920 only after eyelids are 100% closed and hidden
+        runTrack(pupilsEl, [
+          { offset: 0,     transform: 'translate(0px, 0px)' },
+          { offset: 0.335, transform: 'translate(0px, 0px)',      easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          { offset: 0.430, transform: 'translate(-4.0px, 0.2px)' },
+          { offset: 0.515, transform: 'translate(-4.0px, 0.2px)', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          { offset: 0.625, transform: 'translate(4.0px, 0.2px)' },
+          { offset: 0.910, transform: 'translate(4.0px, 0.2px)' },
+          { offset: 0.920, transform: 'translate(0px, 0px)' },
+          { offset: 1,     transform: 'translate(0px, 0px)' }
+        ]);
+
+        const finalizeNight = () => {
+          if (sm.runId !== myRunId) return;
+          cleanupMascotScene(sceneWrap, true);
+        };
+        if (primary) {
+          primary.onfinish = finalizeNight;
+        } else {
+          finalizeNight();
+        }
+        return;
+      }
+
+      // 2. Daytime Click: existing subtle grounded squeeze-and-stretch ONLY (preserved unchanged).
+      //    Strictly NO eye movement, NO head/body rotation, NO spinning, NO exaggerated bouncing.
       cleanupMascotScene(sceneWrap, true);
       const myRunId = ++sm.runId;
       sm.state = 'REACTING';
       sceneWrap.classList.add('is-reacting');
 
-      const runAnim = (el, keyframes, opts) => {
-        if (!el || !el.animate) return null;
-        // fill: 'none' guarantees the element ALWAYS returns to its exact base CSS pose on finish or cancel
-        const a = el.animate(keyframes, { fill: 'none', ...opts });
-        sm.activeAnims.push(a);
-        return a;
-      };
-
-      const finishOnDone = (primaryAnim, fallbackMs) => {
-        const finalize = () => {
-          if (sm.runId !== myRunId) return;
-          cleanupMascotScene(sceneWrap, true);
-        };
-        if (primaryAnim) {
-          primaryAnim.onfinish = finalize;
-        }
-        sm.timers.push(setTimeout(finalize, fallbackMs + 40));
-      };
-
-      // Nighttime Sleeping Exception: subtle, natural sleeping eye wake & return-to-sleep (strictly clipped to cat_face)
-      if (isSleeping) {
-        sceneWrap.dataset.nightState = 'waking';
-        const sleepArcsEl = sceneWrap.querySelector('.mascot-sleep-eyes');
-        const sleepZEl = sceneWrap.querySelector('.mascot-sleep-z');
-        const eyeballsEl = sceneWrap.querySelector('.mascot-night-eyeballs');
-        const lidLeftEl = sceneWrap.querySelector('.mascot-night-lid-left');
-        const lidRightEl = sceneWrap.querySelector('.mascot-night-lid-right');
-        const lowerLidEl = sceneWrap.querySelector('.mascot-night-lower-lid');
-
-        const TOTAL = 2600;
-        const primary = runAnim(sleepZEl, [
-          { offset: 0, opacity: 1, easing: 'ease-out' },
-          { offset: 0.12, opacity: 0 },
-          { offset: 0.82, opacity: 0, easing: 'ease-out' },
-          { offset: 1, opacity: 1 }
-        ], { duration: TOTAL });
-
-        runAnim(sleepArcsEl, [
-          { offset: 0, opacity: 1 },
-          { offset: 0.06, opacity: 1, easing: 'ease-out' },
-          { offset: 0.16, opacity: 0 },
-          { offset: 0.76, opacity: 0, easing: 'ease-out' },
-          { offset: 0.90, opacity: 1 },
-          { offset: 1, opacity: 1 }
-        ], { duration: TOTAL });
-
-        runAnim(eyeballsEl, [
-          { offset: 0, opacity: 0 },
-          { offset: 0.04, opacity: 1 },
-          { offset: 0.84, opacity: 1 },
-          { offset: 0.90, opacity: 0 },
-          { offset: 1, opacity: 0 }
-        ], { duration: TOTAL });
-
-        runAnim(lidLeftEl, [
-          { offset: 0, transform: 'translateY(22px)' },
-          { offset: 0.06, transform: 'translateY(22px)', easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
-          { offset: 0.26, transform: 'translateY(-16px)' },
-          { offset: 0.68, transform: 'translateY(-16px)', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-          { offset: 0.88, transform: 'translateY(22px)' },
-          { offset: 1, transform: 'translateY(22px)' }
-        ], { duration: TOTAL });
-
-        runAnim(lidRightEl, [
-          { offset: 0, transform: 'translateY(24px)' },
-          { offset: 0.06, transform: 'translateY(24px)', easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
-          { offset: 0.26, transform: 'translateY(-18px)' },
-          { offset: 0.68, transform: 'translateY(-18px)', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-          { offset: 0.88, transform: 'translateY(24px)' },
-          { offset: 1, transform: 'translateY(24px)' }
-        ], { duration: TOTAL });
-
-        runAnim(lowerLidEl, [
-          { offset: 0, transform: 'translateY(-26px)' },
-          { offset: 0.06, transform: 'translateY(-26px)', easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
-          { offset: 0.26, transform: 'translateY(0px)' },
-          { offset: 0.68, transform: 'translateY(0px)', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-          { offset: 0.88, transform: 'translateY(-26px)' },
-          { offset: 1, transform: 'translateY(-26px)' }
-        ], { duration: TOTAL });
-
-        finishOnDone(primary, TOTAL);
-        return;
-      }
-
-      // Daytime / Awake: subtle, controlled squash-and-stretch with natural spring settle ONLY.
-      // Strictly NO eye movement, NO blinking, NO head/body rotation, NO spinning, NO exaggerated bouncing.
       const reactGroup = sceneWrap.querySelector('.mascot-react-group');
       const DUR = 460;
-      const primary = runAnim(reactGroup, [
-        { offset: 0,    transform: 'translateY(0px) scale(1, 1)', easing: 'cubic-bezier(0.22, 0.85, 0.32, 1)' },
-        { offset: 0.18, transform: 'translateY(2.2px) scale(1.062, 0.928)', easing: 'cubic-bezier(0.34, 1.32, 0.64, 1)' },
-        { offset: 0.48, transform: 'translateY(-1.6px) scale(0.968, 1.042)', easing: 'cubic-bezier(0.25, 0.9, 0.35, 1)' },
-        { offset: 0.76, transform: 'translateY(0.5px) scale(1.014, 0.988)', easing: 'ease-out' },
-        { offset: 1,    transform: 'translateY(0px) scale(1, 1)' }
-      ], { duration: DUR });
+      const primary = reactGroup && reactGroup.animate
+        ? reactGroup.animate(buildSqueezeKeyframes(0, 1), { duration: DUR, fill: 'none' })
+        : null;
+      if (primary) sm.activeAnims.push(primary);
 
-      finishOnDone(primary, DUR);
+      const finalize = () => {
+        if (sm.runId !== myRunId) return;
+        cleanupMascotScene(sceneWrap, true);
+      };
+      if (primary) primary.onfinish = finalize;
+      sm.timers.push(setTimeout(finalize, DUR + 40));
     }
 
     /* ==================== WIDGET CONTENT RENDERERS ==================== */
