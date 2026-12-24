@@ -1,7 +1,7 @@
 {
   "name": "climio-weather-app",
-  "version": "1.0.0",
-  "description": "CLIMIO — Personalised Weather Experience with secure AccuWeather API Node.js proxy",
+  "version": "2.0.0",
+  "description": "CLIMIO — Personalised Weather Experience powered by the official Google Maps Platform Weather API",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

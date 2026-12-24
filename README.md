@@ -1,26 +1,39 @@
 # CLIMIO — Personalised Weather Experience
 
-CLIMIO is a modular, highly customisable weather forecasting web application featuring live weather intelligence, 7 animated SVG weather scenes, a 15-widget drag-and-resize home-screen dashboard, an Apple Liquid Glass–inspired design system, and a secure Node.js proxy for the official AccuWeather API.
+CLIMIO is a modular, container-responsive weather PWA powered by the official **Google Maps Platform Weather API** (`https://weather.googleapis.com/v1/`).
 
-## Quick Start (Local Development)
+## Google Weather API Setup
 
-1. Install Node.js 18+ and run:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env` and add your AccuWeather Developer API key from https://developer.accuweather.com/:
-   ```bash
-   cp .env.example .env
-   ```
-3. Start the server:
-   ```bash
-   npm start
-   ```
-4. Open `http://localhost:3000`. In CLIMIO Settings, enter your deployed server HTTPS URL (or leave blank to use live Open-Meteo weather + CAMS Air Quality in standalone mode).
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and select or create a project with billing enabled.
+2. Enable the **Weather API** (`weather.googleapis.com`).
+3. Create an API key under **APIs & Services → Credentials** and restrict it to the **Weather API**.
+4. Configure the environment variable server-side (never in frontend code):
 
-## Deployment
+```bash
+GOOGLE_WEATHER_API_KEY=your_api_key_here
+```
 
-Deploy directly to **Render**, **Railway**, **Fly.io**, or any Node.js host:
-- Build command: `npm install`
-- Start command: `npm start`
-- Environment variable: `ACCUWEATHER_API_KEY=<your_key>`
+### Vercel Deployment
+
+1. Import this repository into Vercel (the included `vercel.json` automatically routes `/api/*` and PWA assets through `index.js`).
+2. In **Project Settings → Environment Variables**, add `GOOGLE_WEATHER_API_KEY` for Production, Preview, and Development.
+3. Deploy and verify `GET /api/health` returns `"configured": true`.
+
+### Local Development
+
+```bash
+cp .env.example .env
+# Add your GOOGLE_WEATHER_API_KEY in .env
+npm install
+npm start
+```
+
+## Backend Endpoints
+
+- `GET /api/health` — Provider & key configuration status
+- `GET /api/weather/bundle?lat=..&lon=..` — Combined current, 24h hourly, 7-day daily, and minute-by-minute precipitation payload
+- `GET /api/weather/current?lat=..&lon=..` — Official `/v1/currentConditions:lookup`
+- `GET /api/weather/hourly?lat=..&lon=..` — Official `/v1/forecast/hours:lookup`
+- `GET /api/weather/daily?lat=..&lon=..` — Official `/v1/forecast/days:lookup`
+- `GET /api/weather/minutes?lat=..&lon=..` — Official `/v1/forecast/minutes:lookup`
+- `GET /api/weather/search?q=..` — City name geocoding
